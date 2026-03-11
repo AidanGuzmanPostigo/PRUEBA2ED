@@ -16,6 +16,7 @@ public class GestorEmpleados {
 	public void ejecutar() {
 		int option = 0;
 		do {
+			consola.limpiarPantalla();
 			consola.mostrarMenu();
 			option = consola.leerEntero("Opción:");
 			switch (option) {
@@ -25,25 +26,29 @@ public class GestorEmpleados {
 			case 4 -> consola.imprimirLinea("Saliendo...");
 			default -> consola.imprimirLinea(String.format("%sHas introducido una opción que no existe%s","\u001B[31m","\u001B[0m"));
 			}
+			if (option != 4) {
+				consola.pausa();
+			}
 		} while (option !=4);
 	}
 	
 	private void contratarEmpleado() {
 		Empleado empleado;
 		Comercial comercial;
-		String tipoEmpleado = "", nombre = "", apellidos = "", dni="";
+		int tipoEmpleado = 0;
+		String nombre = "", apellidos = "", dni="";
 		double sueldoBase = 0;
 		do {
-			tipoEmpleado = consola.leerTexto("Introduce el tipo de empleado (tecnico (sin tilde) o comercial).").toLowerCase();
-			if (!tipoEmpleado.equals("tecnico") && !tipoEmpleado.equals("comercial")) {
+			tipoEmpleado = consola.leerEntero(String.format("1 - Técnico\n2 - Comercial"));
+			if (tipoEmpleado!=1 && tipoEmpleado!=2) {
 				consola.imprimirLinea(String.format("%sNo has introducido una opción existente.%s", "\u001B[31m","\u001B[0m"));
 			}
-		}while (!tipoEmpleado.equals("tecnico") && !tipoEmpleado.equals("comercial"));
+		}while (tipoEmpleado !=1 && tipoEmpleado !=2);
 		dni = consola.leerTexto("Introduce el dni");
 		nombre = consola.leerTexto("Introduce el nombre");
 		apellidos = consola.leerTexto("Introduce los apellidos");
 		sueldoBase = consola.leerImporte("Introduce el sueldo base");
-		if (tipoEmpleado.equals("tecnico")) {
+		if (tipoEmpleado==1) {
 			empleado = new Tecnico(dni,nombre,apellidos,sueldoBase,consola.leerEntero("Introduce la categoría"));
 			plantilla.agregarEmpleado(empleado);
 		} else {

@@ -44,10 +44,21 @@ public class Consola implements IEntradaSalida{
 	}
 	
 	public double leerImporte(String mensaje) {
+		double value=0;
+		boolean error;
 		imprimirLinea(mensaje);
-		double result = 0;
-		String value = sc.nextLine(), aux2 = "",aux3;
-		if (value.replace(0, 0))
+		do {
+			try {
+				value = sc.nextDouble();
+				error = false;
+			} catch (InputMismatchException e) {
+				imprimirLinea(String.format("%sEl valor del double debe ser de tipo númerico decimal y comprendido entre el rango %f - %f.%s\n", "\u001B[31m", Double.MIN_VALUE, Double.MAX_VALUE, "\u001B[0m"));
+				error = true;
+			} finally {
+				sc.nextLine();
+			}
+		} while (error);
+		return value;
 	}
 	
 	public void mostrarMenu() {
@@ -61,7 +72,8 @@ public class Consola implements IEntradaSalida{
 	}
 	
 	public void pausa() {
-		
+		imprimirLinea("Pulse una tecla (ENTER) para continuar...");
+		leerTexto("");
 	}
 	
 }

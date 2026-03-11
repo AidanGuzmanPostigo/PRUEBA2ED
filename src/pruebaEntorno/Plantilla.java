@@ -15,6 +15,7 @@ public class Plantilla {
 	}
 	
 	public List<Empleado> getEmpleadosPorNombre(String filtroNombre){
+		filtroNombre = filtroNombre.toLowerCase();
 		List<Empleado> aux = new ArrayList<>();
 		if (filtroNombre == "") {
 			return empleados;
